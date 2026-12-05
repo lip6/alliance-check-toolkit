@@ -35,14 +35,16 @@ def scriptMain ( **kw ):
         ioPadsSpec = []
         ioPinsSpec = []
         conf = ChipConf( cell, ioPins=ioPinsSpec, ioPads=ioPadsSpec ) 
-        conf.cfg.anabatic.globalIterations   = 10
+        conf.cfg.etesian.spaceMargin         = 0.06
+        conf.cfg.anabatic.globalIterations   = 20
         conf.cfg.anabatic.topRoutingLayer    = 'METAL5'
        #conf.cfg.katana.hTracksReservedLocal = 0
        #conf.cfg.katana.vTracksReservedLocal = 0
-        conf.cfg.katana.hTracksReservedMin   = 7
-        conf.cfg.katana.vTracksReservedMin   = 5
+        conf.cfg.katana.hTracksReservedMin   = 8
+        conf.cfg.katana.vTracksReservedMin   = 7
         conf.cfg.katana.trackFill            = 0
         conf.cfg.katana.runRealignStage      = True
+        conf.cfg.katana.runPackStage         = False
         conf.cfg.katana.dumpMeasures         = True
         conf.useSpares = False
         conf.useHFNS   = False

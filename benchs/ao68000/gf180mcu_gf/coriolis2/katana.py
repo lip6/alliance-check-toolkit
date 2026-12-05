@@ -89,4 +89,4 @@ from coriolis.Hurricane import DebugSession
 # Pb: <id:1456022 Vertical $abc$71845$new_n11651 Metal3 [415.8um 198.52um] ...> unrouted.
 #DebugSession.addToTrace( katana.getCell().getNet( '$abc$71845$new_n11651' ) )
 # id:1043409 Horizontal $abc$71845$new_n3283 Metal2 [79.24um 622.44um] ...> unrouted.
-DebugSession.addToTrace( katana.getCell().getNet( '$abc$71845$new_n3283' ) )
+#DebugSession.addToTrace( katana.getCell().getNet( '$abc$71845$new_n3283' ) )

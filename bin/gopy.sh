@@ -122,6 +122,11 @@
  benchRules["RISC-V/picorv32/ihpsg13g2_c4m"]="${ihpsg13g2rule}"
  benchRules["RISC-V/picorv32/gf180mcu_gf"]="${gf180rule}"
  benchRules["ARM/cmos"]="druc lvx"
+ benchRules["eFPGA/04x04"]="lvx"
+ benchRules["eFPGA/04x08"]="lvx"
+ benchRules["eFPGA/08x08"]="lvx"
+ benchRules["eFPGA/08x16"]="layout"
+ benchRules["eFPGA/16x16"]="layout"
  if [ "${onGithub}" = "true" ]; then
    benchRules["RingOscillator"]="druc lvx"
  else
@@ -178,6 +183,11 @@
 #  benchsSet1="${benchsSet1} arlet6502/original/freepdk45_c4m"
 #  benchsSet5="${benchsSet5} ao68000/freepdk45_c4m"
 #fi
+ benchsSet1="${benchsSet1} eFPGA/04x04"
+ benchsSet1="${benchsSet1} eFPGA/04x08"
+ benchsSet1="${benchsSet1} eFPGA/08x08"
+ benchsSet1="${benchsSet1} eFPGA/08x16"
+ benchsSet5="${benchsSet5} eFPGA/16x16"
 
  crlenv="`pwd`/../bin/crlenv.py"
  if [ ! -x "${crlenv}" ]; then
@@ -264,7 +274,7 @@
     #fi
      ${crlenv} -- doit -n 1 clean_flow --extras >> ${benchLog} 2>&1
      if [ "${success}" = "true" ]; then
-       toDeterministicLog ${benchLog}
+      #toDeterministicLog ${benchLog}
        deterministic=`checkDeterminism ${benchLog} ${refGittag}`
        printf "${statusLine}\n" "$setIdStr"  \
                                 $benchCount  \

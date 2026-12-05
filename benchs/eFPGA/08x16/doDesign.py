@@ -27,24 +27,43 @@ def scriptMain ( **kw ):
     try:
        #helpers.setTraceLevel( 550 )
        #Breakpoint.setStopLevel( 100 )
+        af  = CRL.AllianceFramework.get()
+        env = af.getEnvironment()
+        env.setCLOCK( 'do_not_recognize_ck' )
+
         buildChip = False
         cell, editor = plugins.kwParseMain( **kw )
         cell = af.getCell( 'matrix_8_16_flat', CRL.Catalog.State.Logical|CRL.Catalog.State.Physical )
         if editor:
             editor.setCell( cell ) 
+        hspace = 10
+        vspace = 10
         ioPadsSpec = []
-        ioPinsSpec = []
+        ioPinsSpec = [ (IoPin.SOUTH|IoPin.A_BEGIN, 'clk_bot_x{}',   vspace+2, vspace, range(1, 9))
+                     ,
+                     ]
         conf = ChipConf( cell, ioPins=ioPinsSpec, ioPads=ioPadsSpec ) 
-        conf.cfg.anabatic.globalIterations   = 10
+        conf.ioPinsInTracks = True
+       # 'PrePlaced' / 'Uniform' / 'Targeted' / 'Disabled'
+        conf.cfg.etesian.densificationMode                = 'PrePlaced'
+        conf.cfg.etesian.densificationTargetDensity       = 1.0
+        conf.cfg.etesian.densificationMaxFactor           = 5.0
+        conf.cfg.etesian.densificationNbRampSteps         = 1
+        conf.cfg.etesian.densificationTargetedStrength    = 0.5
+        conf.cfg.etesian.densificationKeepThroughDetailed = True
+        conf.cfg.anabatic.globalIterations   = 30
         conf.cfg.anabatic.topRoutingLayer    = 'METAL5'
-        conf.cfg.etesian.spaceMargin         = 0.20
-        conf.cfg.katana.maxFlatEdgeOverflow  = 200
+        conf.cfg.etesian.spaceMargin         = 0.30
+        conf.cfg.katana.eventsLimit          = 5000000
+        conf.cfg.katana.searchHalo           = 1
+        conf.cfg.katana.maxFlatEdgeOverflow  = 300
         conf.cfg.katana.hTracksReservedLocal = 12
         conf.cfg.katana.vTracksReservedLocal = 12
         conf.cfg.katana.hTracksReservedMin   = 6
-        conf.cfg.katana.vTracksReservedMin   = 4
+        conf.cfg.katana.vTracksReservedMin   = 6
         conf.cfg.katana.trackFill            = 0
         conf.cfg.katana.runRealignStage      = True
+        conf.cfg.katana.runPackStage         = False
         conf.cfg.katana.dumpMeasures         = True
         conf.useSpares = False
         conf.useHFNS   = False

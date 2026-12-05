@@ -26,3 +26,13 @@ from Hurricane import DebugSession
 # Pb <id:640947 Horizontal core.decod_i.reg_bank.na4_x1_535_sig METAL2 [2530.0L 5480.0L]>
 #DebugSession.addToTrace( katana.getCell().getNet( 'core.decod_i.reg_bank.na4_x1_535_sig' ) )
 #DebugSession.addToTrace( katana.getCell().getNet( 'mem_adr_to_pad(9)' ) )
+# o  LVS errors:
+#    - Short circuit between 2 nets:
+#      | "core.decod_i_f_wadr1(0)".
+#      | "core.decod_i_f_reg_bank_f_rtlcarry_0(16)".
+#      + Shorted components:
+#        > T A:&<id:600832 Horizontal core.decod_i_f_wadr1(0) METAL2 [3785.0L 6680.0L] [3895.0L 6680.0L] 2.0L>
+#        | T B:&<id:1146206 Vertical core.decod_i_f_reg_bank_f_rtlcarry_0(16) METAL2 [3785.0L 6675.0L] [3785.0L 6680.0L] 2.0L>
+#        | Shorting @<Box 3784.0L 6679.0L 3786.0L 6681.0L>
+#DebugSession.addToTrace( katana.getCell().getNet( 'core.decod_i_f_wadr1(0)' ) )
+#DebugSession.addToTrace( katana.getCell().getNet( 'core.decod_i_f_reg_bank_f_rtlcarry_0(16)' ) )

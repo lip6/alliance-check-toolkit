@@ -40,15 +40,17 @@ def scriptMain ( **kw ):
        #Breakpoint.setStopLevel( 100 )
         buildChip = False
         cell, editor = plugins.kwParseMain( **kw )
-        cell = af.getCell( 'matrix_16_16_flat', CRL.Catalog.State.Logical|CRL.Catalog.State.Physical )
+       #cell = af.getCell( 'matrix_16_16_flat', CRL.Catalog.State.Logical|CRL.Catalog.State.Physical )
+        cell = af.getCell( 'matrix_16_16_flat', CRL.Catalog.State.Logical )
         if editor:
             editor.setCell( cell ) 
         ioPadsSpec = []
         ioPinsSpec = []
         conf = ChipConf( cell, ioPins=ioPinsSpec, ioPads=ioPadsSpec ) 
+        conf.cfg.etesian.graphics            = 2
         conf.cfg.etesian.densityVariation    = 0.01
         conf.cfg.etesian.aspectRatio         = 1.0
-        conf.cfg.etesian.spaceMargin         = 0.90
+        conf.cfg.etesian.spaceMargin         = 0.01
         conf.cfg.anabatic.globalIterations   = 20
         conf.cfg.anabatic.gcellAspectRatio   = 1.0
         conf.cfg.anabatic.topRoutingLayer    = 'METAL5'

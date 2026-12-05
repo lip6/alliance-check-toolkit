@@ -242,9 +242,10 @@ def scriptMain ( **kw ):
         conf.cfg.katana.hTracksReservedLocal  = 16
         conf.cfg.katana.vTracksReservedLocal  = 16
         conf.cfg.katana.hTracksReservedMin    = 10
-        conf.cfg.katana.vTracksReservedMin    = 10
+        conf.cfg.katana.vTracksReservedMin    = 11
         conf.cfg.katana.eventsLimit           = 4000000
         conf.cfg.katana.runRealignStage       = False
+        conf.cfg.katana.runPackStage          = False
         conf.editor              = editor
         conf.useHFNS             = False
         conf.useSpares           = True

@@ -65,4 +65,7 @@ from coriolis.Hurricane import DebugSession
 # Pb: <id:881078 Horizontal abc_30656_new_n4222 Metal2 [150.95um 190.12um] ...> unrouted.
 #DebugSession.addToTrace( katana.getCell().getNet( 'abc_30656_new_n4222' ))
 #DebugSession.addToTrace( katana.getCell().getNet( 'abc_30656_new_n3953' ))
+#DebugSession.addToTrace( katana.getCell().getNet( 'cpuregs[13][13]' ))
+#DebugSession.addToTrace( katana.getCell().getNet( '$abc$32073$new_n3469' ))
+#DebugSession.addToTrace( katana.getCell().getNet( '$abc$32073$new_n8535' ))
 
