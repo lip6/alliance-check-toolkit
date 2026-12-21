@@ -90,3 +90,10 @@ from coriolis.Hurricane import DebugSession
 #DebugSession.addToTrace( katana.getCell().getNet( '$abc$71845$new_n11651' ) )
 # id:1043409 Horizontal $abc$71845$new_n3283 Metal2 [79.24um 622.44um] ...> unrouted.
 #DebugSession.addToTrace( katana.getCell().getNet( '$abc$71845$new_n3283' ) )
+# [ERROR] Overlap in <HorizontalTrack [814] Metal2 @456.12um [-0.42um:886.34um] [372/512]> between:
+#   <id:1425584 Horizontal $abc$71845$new_n8731_hfns_0 Metal2 [0.28um 456.12um] [5.88um 456.12um] 0.28um rpD:1 bl:0 ------C-----W---------t--- [-0.05um:6.21um] [-0.05um:6.21um] 6.26um ------T--->
+#   <id:1401275 Vertical $abc$71845$new_n8743 Metal2 [2.235um 455.56um] [2.235um 456.12um] 0.38um rpD:0 bl:0 -----UC---T----------P-b-- [1.905um:2.565um] [1.905um:2.565um] 0.66um --P1--T--->
+#   TargetU:6.21um SourceU:1.905um
+#
+# Event 252063,0,147.68: &<id:1401275 Vertical $abc$71845$new_n8743 Metal2 ...>
+# Event 318129,0,1233.24: &<id:1425584 Horizontal $abc$71845$new_n8731_hfns_0 Metal2 ...>

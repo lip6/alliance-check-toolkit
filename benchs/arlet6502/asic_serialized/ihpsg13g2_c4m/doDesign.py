@@ -27,7 +27,7 @@ def scriptMain ( **kw ):
         cfg.misc.info          = False
         cfg.misc.paranoid      = False
         cfg.misc.bug           = False
-        cfg.misc.logMode       = False
+        cfg.misc.logMode       = True
         cfg.misc.verboseLevel1 = True
         cfg.misc.verboseLevel2 = True
         cfg.misc.minTraceLevel = 16000
@@ -43,7 +43,7 @@ def scriptMain ( **kw ):
         cell, editor = plugins.kwParseMain( **kw )
         cell = af.getCell( 'serialized_arlet6502', CRL.Catalog.State.Logical )
         if not cell:
-            cell = CRL.Blif.load( 'serialized_arlet6502' )
+            cell = CRL.Blif.load( 'serialized_arlet6502', CRL.Blif.EnforceVhdl )
         if editor:
             editor.setCell( cell ) 
             editor.setDbuMode( DbU.StringModePhysical )

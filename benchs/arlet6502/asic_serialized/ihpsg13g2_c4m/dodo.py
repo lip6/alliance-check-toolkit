@@ -65,13 +65,10 @@ else:
     rulePnR = PnR.mkRule( 'gds'    , [ 'serialized_arlet6502_cts_r.gds'
                                      , 'serialized_arlet6502_cts_r.vst'
                                      , 'serialized_arlet6502_cts_r.spi' ]
-                                     , [ruleB2V]
+                                     , [ruleYosys]
                                    , scriptMain
                                    , topName=topName )
     ruleX2Y = x2y.mkRule( 'spi2vst', 'serialized_arlet6502_cts_r_spi.vst', 'serialized_arlet6502_cts_r.spi' )
-    ruleLvx = Lvx.mkRule( 'lvx_spi', [ 'serialized_arlet6502_cts_r.vst'
-                                     , 'serialized_arlet6502_cts_r.spi' ]
-                                   , Lvx.MergeSupply|Lvx.Flatten )
     staLayout    = rulePnR.file_target( 2 )
     vlogSim      = rulePnR.file_target( 1 )
     ruleVasy     = Vasy    .mkRule( 'vasy', 'serialized_arlet6502_cts_r.v'
