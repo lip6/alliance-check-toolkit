@@ -75,11 +75,13 @@
      gf180rule="gds"
  ihpsg13g2rule="gds"
    blifVersion="v68"
+       runFPGA="true"
  while [ $# -gt 0 ]; do
    case $1 in
      --github-runner) echo "Github/runner mode..";
                       onGithub="true";;
      --run-set=*)     runSetId=`getString $1`;;
+     --no-fpga)       runFPGA="false";;
      --gf180-drc)     gf180rule="drc";;
      --blif-v58)      blifVersion="v58";;
      --blif-v68)      blifVersion="v68";;
@@ -183,11 +185,13 @@
 #  benchsSet1="${benchsSet1} arlet6502/original/freepdk45_c4m"
 #  benchsSet5="${benchsSet5} ao68000/freepdk45_c4m"
 #fi
- benchsSet1="${benchsSet1} eFPGA/04x04"
- benchsSet1="${benchsSet1} eFPGA/04x08"
- benchsSet1="${benchsSet1} eFPGA/08x08"
- benchsSet1="${benchsSet1} eFPGA/08x16"
- benchsSet5="${benchsSet5} eFPGA/16x16"
+ if [ "${runFPGA}" = "true" ]; then
+   benchsSet1="${benchsSet1} eFPGA/04x04"
+   benchsSet1="${benchsSet1} eFPGA/04x08"
+   benchsSet1="${benchsSet1} eFPGA/08x08"
+   benchsSet1="${benchsSet1} eFPGA/08x16"
+   benchsSet5="${benchsSet5} eFPGA/16x16"
+ fi
 
  crlenv="`pwd`/../bin/crlenv.py"
  if [ ! -x "${crlenv}" ]; then
@@ -201,6 +205,9 @@
    fi
    if [ "${ihpsg13g2rule}" = "drc" ]; then
      echo "  o  DRC for IHP sg13g2 enabled."
+   fi
+   if [ "${runFPGA}" != "true" ]; then
+     echo "  o  eFPGA benchmarks disableds."
    fi
  fi
      
@@ -294,8 +301,9 @@
 
  timedRunSet () {
    args=""
-   if [ "${gf180rule}"     != "gds" ]; then args="${args} --gf180-drc";     fi
-   if [ "${ihpsg13g2rule}" != "gds" ]; then args="${args} --ihpsg13g2-drc"; fi
+   if [ "${gf180rule}"     != "gds"  ]; then args="${args} --gf180-drc";     fi
+   if [ "${ihpsg13g2rule}" != "gds"  ]; then args="${args} --ihpsg13g2-drc"; fi
+   if [ "${runFPGA}"       != "true" ]; then args="${args} --no-fpga";       fi
    startTime="$SECONDS"
    setId="$1"
    rvalue=0
