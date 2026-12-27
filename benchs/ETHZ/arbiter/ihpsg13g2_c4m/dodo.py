@@ -23,7 +23,7 @@ from doDesign                               import scriptMain
 
 
 PnR.textMode       = True
-pnrSuffix          = '_cts_r'
+pnrSuffix          = '_r'
 topName            = 'arbiter'
 TasYagle.ClockName = 'clk'
 
@@ -46,9 +46,8 @@ ruleB2V   = Blif2Vst.mkRule( 'b2v'  , 'arbiter.vst', [ruleYosys], flags=0 )
 #                                    , scriptMain
 #                                    , topName=topName )
 # Rule for block generation.
-rulePnR   = PnR     .mkRule( 'gds'  , [ 'arbiter_cts_r.gds'
-                                      , 'arbiter_cts_r.vst'
-                                      , 'arbiter_cts_r.spi' ]
+rulePnR   = PnR     .mkRule( 'gds'  , [ topName + pnrSuffix + ext
+                                        for ext in ('.gds', '.vst', '.spi') ]
                                       , [ruleB2V]
                                     , scriptMain
                                     , topName=topName )
