@@ -42,9 +42,11 @@ def scriptMain ( **kw ):
         #Breakpoint.setStopLevel( 99 )
         buildChip = False
         cell, editor = plugins.kwParseMain( **kw )
-        cell = af.getCell( 'top', CRL.Catalog.State.Logical )
         if not cell:
-            cell = CRL.Blif.load( 'top' )
+            topName = kw.get( 'loadCell', 'arbiter' )
+            cell = af.getCell( topName, CRL.Catalog.State.Logical )
+            if not cell:
+                raise ErrorMessage( 1, 'Unable to load netlist "{}".'.format(topName) )
         if editor:
             editor.setCell( cell ) 
             editor.setDbuMode( DbU.StringModePhysical )
